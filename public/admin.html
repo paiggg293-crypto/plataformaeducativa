@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Plataforma Educativa</div>
+        <div class="nav-menu">
+            <a href="/materiales.html">Materiales</a>
+            <a href="#" id="logoutBtn">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Panel de Administración</h1>
+
+        <div class="admin-actions">
+            <!-- Nuevo botón para subir PDF -->
+            <button class="btn-primary" onclick="showUploadModal()">
+                Agregar Nuevo PDF
+            </button>
+        </div>
+
+        <!-- Modal para subir PDF -->
+        <div id="uploadModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>Subir Nuevo Material</h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <input type="text" name="titulo" placeholder="Título del material" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="descripcion" placeholder="Descripción"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Seleccionar PDF:</label>
+                        <input type="file" name="archivo" accept=".pdf" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar</button>
+                        <button type="button" onclick="hideUploadModal()" class="btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Lista de materiales existentes -->
+        <div id="materialesList"></div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>
